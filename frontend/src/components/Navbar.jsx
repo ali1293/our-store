@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useState } from 'react';
+import { BACKEND_URL } from "../api.js";
 
 function Navbar({ token, onLogout, user }) {
   const [loading, setLoading] = useState(false);
@@ -14,7 +15,7 @@ function Navbar({ token, onLogout, user }) {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/api/logout',
+        `${BACKEND_URL}/api/logout`,
         {
           method: 'POST',
           headers: {

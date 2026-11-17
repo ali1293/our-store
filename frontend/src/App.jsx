@@ -16,6 +16,7 @@ import CreateProduct from './pages/CreateProduct';
 import EditProduct from './pages/EditProduct';
 import AdminOrders from './pages/AdminOrders';
 import AdminOrderDetails from './pages/AdminOrderDetails';
+import { BACKEND_URL } from "./api.js";
 
 function App() {
   const [token, setToken] = useState(
@@ -35,7 +36,7 @@ const user =
   async function loadUser() {
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/api/user',
+        `${BACKEND_URL}/api/user`,
         {
           headers: {
             Accept: 'application/json',

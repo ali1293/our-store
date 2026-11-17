@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { BACKEND_URL } from "../api";
 
 function Products() {
   const [products, setProducts] = useState([]);
@@ -7,7 +8,7 @@ function Products() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/api/products')
+   fetch(`${BACKEND_URL}/api/products`)
       .then((response) => {
         if (!response.ok) {
           throw new Error('Could not load products.');

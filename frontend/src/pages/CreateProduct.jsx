@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { BACKEND_URL } from "../api.js";
 function CreateProduct({token,user}){
     const [name,setName]=useState('');
     const [description,setDescription]=useState('');
@@ -39,7 +40,7 @@ formData.append('description',description);
 setLoading(true);
  try {
     const response = await fetch(
-      'http://127.0.0.1:8000/api/products',
+      `${BACKEND_URL}/api/products`,
       {
         method: 'POST',
         headers: {

@@ -1,5 +1,6 @@
 import {Link,useParams} from 'react-router-dom';
 import { useState,useEffect } from 'react';
+import { BACKEND_URL } from "../api.js";
 function AdminOrderDetails({ token, user }) {
   const { id } = useParams();
 
@@ -29,7 +30,7 @@ function AdminOrderDetailsContent({ id, token, user }) {
         async function loadOrder() {
             try{
                 const response=await fetch(
-                        `http://127.0.0.1:8000/api/admin/orders/${id}`,
+                        	`${BACKEND_URL}/api/admin/orders/${id}`,
                         {
                             headers:{
                                 Accept:'application/json',
@@ -74,7 +75,7 @@ return()=>controller.abort();
         setSaving(true);
         try{
             const response=await fetch(
-               `http://127.0.0.1:8000/api/admin/orders/${id}/status`,
+               	`${BACKEND_URL}/api/admin/orders/${id}/status`,
                 {
                     method:'PATCH',
                     headers:{

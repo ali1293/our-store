@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { BACKEND_URL } from "../api.js";
 
 function EditProduct({ token, user }) {
   const { id } = useParams();
@@ -39,7 +40,7 @@ function EditProductContent({ id, token, user }) {
     async function loadProduct() {
       try {
         const response = await fetch(
-          `http://127.0.0.1:8000/api/products/${id}`,
+         `${BACKEND_URL}/api/products/${id}`,
           {
             headers: {
               Accept: "application/json",
@@ -111,7 +112,8 @@ function EditProductContent({ id, token, user }) {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/api/products/${id}`,
+        `${BACKEND_URL}/api/products/${id}`,
+
         {
           method: "POST",
           headers: {

@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-
+import { BACKEND_URL } from "../api.js";
 function Login({onLogin}) {
     const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
 
 async function handleSubmit(event) {
   event.preventDefault();
@@ -17,7 +18,8 @@ async function handleSubmit(event) {
   setLoading(true);
 
   try {
-    const response = await fetch('http://127.0.0.1:8000/api/login', {
+    const response = await fetch(`${BACKEND_URL}/api/login`,
+       {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

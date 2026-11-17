@@ -1,5 +1,6 @@
 import { useState,useEffect } from "react";
 import { Link } from "react-router-dom";
+import { BACKEND_URL } from "../api.js";
 function AdminProducts({ token, user }) {
   return (
     <AdminProductsContent
@@ -23,7 +24,7 @@ function AdminProductsContent({ token, user }) {
         async function loadProducts() {
             try{
                 const response=await fetch(
-                    'http://127.0.0.1:8000/api/products',
+                    	`${BACKEND_URL}/api/products`,
                     {signal:controller.signal}
                 );
                 if(!response.ok){
@@ -65,7 +66,7 @@ if (!controller.signal.aborted){
         setDeletingId(product.id);
         try{
            const response=await fetch(
-            `http://127.0.0.1:8000/api/products/${product.id}`,
+            	`${BACKEND_URL}/api/products/${product.id}`,
             {
                 method:'DELETE',
                 headers:{

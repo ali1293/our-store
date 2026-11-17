@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useState,useEffect } from "react";
 import { Link } from "react-router-dom";
+import { BACKEND_URL } from "../api.js";
 function ProductDetails({ addToCart }) {
   const { id } = useParams();
 
@@ -23,7 +24,7 @@ function ProductDetailsContent({ id, addToCart }) {
         async function loadProduct() {
             try{
                 const response=await fetch(
-                    `http://127.0.0.1:8000/api/products/${id}`,
+                    `${BACKEND_URL}/api/products/${id}`,
                     {
                         headers:{Accept:'application/json'},
                         signal:controller.signal,
@@ -73,7 +74,7 @@ return (
 {product.image && (
   <img
     className="store-product-image"
-    src={`http://127.0.0.1:8000/storage/${product.image}`}
+  src={`${BACKEND_URL}/storage/${product.image}`}
     alt={product.name}
   />
 )}

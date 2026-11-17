@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
+import { BACKEND_URL } from "../api.js";
 
 function Checkout({ cart, token, clearCart }) {
   const [loading, setLoading] = useState(false);
@@ -35,7 +36,7 @@ function Checkout({ cart, token, clearCart }) {
 
     try {
       const response = await fetch(
-        'http://127.0.0.1:8000/api/checkout',
+        `${BACKEND_URL}/api/checkout`,
         {
           method: 'POST',
           headers: {

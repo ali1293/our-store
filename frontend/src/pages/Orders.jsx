@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { BACKEND_URL } from "../api.js";
 function Orders({ token }) {
   return (
     <OrdersContent
@@ -22,7 +23,7 @@ const controller = new AbortController();
     async function loadOrders() {
       try {
         const response = await fetch(
-          'http://127.0.0.1:8000/api/orders',
+          `${BACKEND_URL}/api/orders`,
           {
             headers: {
               Accept: 'application/json',

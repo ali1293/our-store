@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { BACKEND_URL } from "../api.js";
 function Register(){
 const[name,setName]=useState('');
 const[email,setEmail]=useState('');
@@ -18,7 +19,7 @@ async function handleSubmit(event) {
     setSuccess('');
     setLoading(true);
     try{
-        const response=await fetch('http://127.0.0.1:8000/api/register',{
+        const response=await fetch(`${BACKEND_URL}/api/register`,{
             method:'POST',
             headers:{
                 'Content-Type':'application/json',
