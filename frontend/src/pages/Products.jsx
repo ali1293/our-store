@@ -57,7 +57,7 @@ return(
                 {product.image && (
   <img
     className="store-product-image"
-    src={`http://127.0.0.1:8000/storage/${product.image}`}
+   src={`${BACKEND_URL}/storage/${product.image}`}
     alt={product.name}
     loading="lazy"
   />
